@@ -5,106 +5,103 @@ import java.util.*;
 
 public class GenerarListado {
 
-    // Un atributo de Random para generar datos y orden.
-    static Random r = new  Random();
+    // Objeto Random para generar datos aleatorios.
+    static Random r = new Random();
 
-    // Atributo de Array para todos los nombres.
+    // Array con los nombres disponibles.
     static String[] nombres = {
             "Juan", "María", "Carlos", "Lucía", "Pedro",
             "Ana", "Miguel", "Laura", "David", "Sofía"
     };
 
-    // Atributo de Array para todos los apellidos.
+    // Array con los apellidos disponibles.
     static String[] apellidos = {
             "García", "Martínez", "López", "Sánchez", "Pérez",
             "Gómez", "Fernández", "Rodríguez", "Navarro", "Torres"
     };
 
-    // Atributo de Array para todas las províncias.
+    // Array con las provincias disponibles.
     static String[] provincias = {
             "Madrid", "Barcelona", "Valencia", "Sevilla",
             "Málaga", "Palma", "Bilbao", "Alicante"
     };
 
-    // Atributo del nombre del fichero.
-    String nombreFichero = "alumnos.csv";
-
-    // Array para toda la clase, para añadir todos los datos.
+    // Array donde guardaremos los datos generados.
     static String[] datos;
 
-    // Método para generar los datos para el csv.
+    // Método para generar los datos aleatorios.
     public static void generarDatos() {
 
-        // Declaramos el Scanner para pedir al usuario cuantos alumnos quiere.
         Scanner teclado = new Scanner(System.in);
 
-        int numAlumnos = 0; // Variable para saber el número de alumnos.
+        int numAlumnos;
 
-        // Pedimos al usuario cuantos alumnos quiere.
-        System.out.print("Introduce el número de alumnos que tenga el .csv: ");
-        numAlumnos = teclado.nextInt(); // Guardamos lo introducido.
+        // Pedimos el número de alumnos y comprobamos que sea correcto.
+        while (true) {
 
-        // Array para guardar los datos generados para él .csv.
+            System.out.print("Introduce el número de alumnos que tendrá el CSV: ");
+
+            if (teclado.hasNextInt()) {
+
+                numAlumnos = teclado.nextInt();
+                teclado.nextLine();
+
+                if (numAlumnos > 0 && numAlumnos <= 10000) {
+                    break;
+                }
+
+                System.out.println("ERROR: Introduce un número entre 1 y 10000.");
+
+            } else {
+
+                // Eliminamos la entrada incorrecta.
+                teclado.nextLine();
+
+                System.out.println("ERROR: Tienes que introducir un número entero.");
+            }
+        }
+
+        // Creamos el array con el tamaño indicado.
         datos = new String[numAlumnos];
 
-        // Creamos un contador para el bucle.
-        int contador = 0;
+        // Recorremos el array para generar cada alumno.
+        for (int i = 0; i < numAlumnos; i++) {
 
-        while (contador <  numAlumnos) {
-            // Generamos los datos.
-            int id = contador + 1;
+            // El ID empieza en 1 y aumenta en cada alumno.
+            int id = i + 1;
 
-            // Variable para guardar un nombre aleatorio del array (nombres).
+            // Seleccionamos un nombre aleatorio.
             String nombre = nombres[r.nextInt(nombres.length)];
 
-            // Variable para guardar un primer apellido aleatorio del array (apellidos).
+            // Seleccionamos dos apellidos aleatorios.
             String apellido1 = apellidos[r.nextInt(apellidos.length)];
-            // Variable para guardar un segundo apellido aleatorio del array (apellidos).
             String apellido2 = apellidos[r.nextInt(apellidos.length)];
 
-            // Variable para generar edades aleatorias para cada alumno.
-            int edad = r.nextInt(10) + 16; // Se generan entre la edad de 16 a 25 años.
+            // Generamos una edad entre 16 y 25 años.
+            int edad = r.nextInt(10) + 16;
 
-            // Variable para generar el teléfono Mobil.
-            /*
-            *   El 6 hace que enpiece por 6, 10000000 = hace que hayan 9 digitos,
-            *   como es en España y el 90000000 = hace que sea del 0 al 89.999.999 .
-            *
-            */
+            // Generamos un teléfono de 9 dígitos que empieza por 6.
             String telefono = "6" + (10000000 + r.nextInt(90000000));
 
-            // Variable para generar el email.
-            /*
-             *   Estructura del gmail tradicional, primero el nombre, el apellido
-             *   y el @gmail.com
-             *
-             */
+            // Generamos el correo electrónico.
             String email = nombre.toLowerCase()
                     + apellido1.toLowerCase()
                     + "@gmail.com";
 
-            // Variable para la dirección del alumno.
-            // (r.nextInt(100) + 1 = Genera el número de calle.
+            // Generamos una dirección aleatoria.
             String direccion = "Calle " + (r.nextInt(100) + 1);
 
-            // Variable para generar el codigo postal (cp).
-            /*
-             *      String.format("%05d", r.nextInt(53000));
-             *      Este método le da un formato de 5 digitos decimales
-             *      y si no hay digitos ponga 0 por defecto.
-             *      el r.nextInt(100000) empieza del 00000 al 99999
-             *
-             */
+            // Generamos un código postal de 5 dígitos.
             String cp = String.format("%05d", r.nextInt(100000));
 
-            // Variable para generar provincias.
+            // Seleccionamos una provincia aleatoria.
             String provincia = provincias[r.nextInt(provincias.length)];
 
-            // Ponemos una variable con el país por defecto España.
+            // Establecemos España como país.
             String pais = "España";
 
-            // Montamos la línea completa del alumno con el sigiente formato.
-            datos[contador] = id + ";" +
+            // Montamos la línea con los 10 campos separados por punto y coma.
+            datos[i] = id + ";" +
                     nombre + ";" +
                     apellido1 + " " + apellido2 + ";" +
                     edad + ";" +
@@ -114,35 +111,38 @@ public class GenerarListado {
                     cp + ";" +
                     provincia + ";" +
                     pais;
-
-            contador++; // Acumulamos el contador.
         }
 
-        // Mostramos todos los datos por pantalla con este bucle.
-        for (int i = 0; i < datos.length; i++) {
-            System.out.println(datos[i]);
+        // Mostramos los datos generados.
+        for (String dato : datos) {
+            System.out.println(dato);
         }
 
-        // Llamamos al método para escribir todos los datos al fichero .csv
+        // Escribimos los datos en el fichero CSV.
         generarFichero("alumnos.csv");
-
     }
 
+    // Método para escribir los datos en el fichero.
     public static void generarFichero(String nombreFichero) {
+
+        // Comprobamos que existan datos para guardar.
+        if (datos == null || datos.length == 0) {
+            System.out.println("ERROR: No hay datos para guardar.");
+            return;
+        }
+
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(nombreFichero))) {
 
-            // Escribimos el Array en el fichero .csv.
+            // Escribimos cada alumno en una línea diferente.
             for (String dato : datos) {
                 bw.write(dato);
                 bw.newLine();
             }
 
-            // Cerramos el fichero.
-            bw.close();
+            System.out.println("\n¡Se ha creado el fichero correctamente!");
 
-            System.out.println("\n" + "Se creó el fichero correctamente!"); // Mensaje de éxito.
         } catch (IOException e) {
-            System.out.printf("ERROR al generar el fichero: %s%n ", e);
+            System.out.println("ERROR al generar el fichero: " + e.getMessage());
         }
     }
 }
