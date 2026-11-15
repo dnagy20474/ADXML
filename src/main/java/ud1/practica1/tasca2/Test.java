@@ -1,4 +1,4 @@
-package ud1.practica1;
+package ud1.practica1.tasca2;
 
 public class Test {
 

@@ -1,8 +1,12 @@
-package ud1.practica1;
+package ud1.practica1.tasca4;
+
+import jakarta.xml.bind.annotation.*;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 
 public class Alumno {
 
-    // Datos personales del alumno.
+    // Atributos de la clase.
     private int idAlumno;
     private String nombre;
     private String apellido;
@@ -14,10 +18,14 @@ public class Alumno {
     private String provincia;
     private String pais;
 
-    // Constructor con los 10 campos que contiene el CSV.
+    // Constructor vacío necesario para JAXB.
+    public Alumno() {
+    }
+
+    // Constructor con todos los atributos.
     public Alumno(int idAlumno, String nombre, String apellido, int edad,
-                  String telefono, String email, String direccion,
-                  String cp, String provincia, String pais) {
+                  String telefono, String email, String direccion, String cp,
+                  String provincia, String pais) {
 
         this.idAlumno = idAlumno;
         this.nombre = nombre;
@@ -31,7 +39,7 @@ public class Alumno {
         this.pais = pais;
     }
 
-    // Getters y setters para acceder y modificar los atributos.
+    // Getters y setters.
     public int getIdAlumno() {
         return idAlumno;
     }
@@ -112,18 +120,20 @@ public class Alumno {
         this.pais = pais;
     }
 
-    // Método para mostrar todos los datos del alumno.
+    // Método toString.
     @Override
     public String toString() {
-        return "ID: " + idAlumno +
-                "\nNombre: " + nombre +
-                "\nApellido: " + apellido +
-                "\nEdad: " + edad +
-                "\nTeléfono: " + telefono +
-                "\nEmail: " + email +
-                "\nDirección: " + direccion +
-                "\nCódigo postal: " + cp +
-                "\nProvincia: " + provincia +
-                "\nPaís: " + pais;
+        return "Alumno{" +
+                "idAlumno=" + idAlumno +
+                ", nombre='" + nombre + '\'' +
+                ", apellido='" + apellido + '\'' +
+                ", edad=" + edad +
+                ", telefono='" + telefono + '\'' +
+                ", email='" + email + '\'' +
+                ", direccion='" + direccion + '\'' +
+                ", cp='" + cp + '\'' +
+                ", provincia='" + provincia + '\'' +
+                ", pais='" + pais + '\'' +
+                '}';
     }
 }
